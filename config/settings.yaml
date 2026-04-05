@@ -1,0 +1,56 @@
+# config/settings.yaml
+
+search:
+    default_location: "Karachi, Pakistan"
+    max_results_per_query: 50
+    headless: true
+    scroll_delay_ms: 1000
+
+filters:
+    min_rating: 0.0
+    require_website: false
+    require_phone: false
+    require_email: false
+    keywords_include: []
+    keywords_exclude: []
+
+email_mining:
+    max_workers: 5
+    timeout_seconds: 8
+    pages_to_crawl:
+        - "/"
+        - "/contact"
+        - "/contact-us"
+        - "/about"
+        - "/about-us"
+        - "/team"
+
+outreach:
+    sender_name: ""
+    sender_email: ""
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    delay_seconds: 30
+    subject_template: "Application for {position} at {company_name}"
+    email_template: |
+        Dear Hiring Manager at {company_name},
+
+        I hope this message finds you well. I am writing to express
+        my interest in a {position} role at your company.
+
+        I would love the opportunity to contribute to your team.
+        Please find my resume attached for your consideration.
+
+        Best regards,
+        {sender_name}
+    positions:
+        - "Junior Python Developer"
+        - "Junior AI Engineer"
+        - "Junior DevOps Engineer"
+        - "Junior Data Engineer"
+        - "Junior Full-Stack Developer"
+        - "Automation Engineer"
+
+app:
+    results_per_page: 50
+    max_upload_size_mb: 50

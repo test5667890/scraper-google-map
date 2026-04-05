@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.env
+
+# Data (generated at runtime)
+data/results/*
+data/processed/*
+data/exports/*
+data/queries/*
+data/sessions.json
+data/sent_log.json
+uploads/*
+
+# But KEEP the folder structure:
+!data/results/.gitkeep
+!data/processed/.gitkeep
+!data/exports/.gitkeep
+!data/queries/.gitkeep
+!uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

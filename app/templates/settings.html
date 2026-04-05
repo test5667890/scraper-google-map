@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4 justify-content-center">
+    <div class="col-lg-8">
+        <div class="card bg-dark-subtle border-secondary shadow-lg">
+            <div class="card-header bg-transparent border-secondary py-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0 text-primary"><i class="bi bi-gear-fill me-2"></i>Application Settings</h5>
+                <button type="submit" form="settingsForm" class="btn btn-primary btn-sm px-4">Save All Changes</button>
+            </div>
+            <div class="card-body p-4">
+                <form id="settingsForm" method="POST">
+
+                    <!-- SCRAPER SETTINGS -->
+                    <h6 class="text-muted fw-bold mb-3 border-bottom border-secondary pb-2">🔍 SCRAPER SETTINGS</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small text-muted">Default Location</label>
+                            <input type="text" name="default_location" class="form-control border-secondary bg-dark text-light" value="{{ settings.search.default_location }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small text-muted">Max Results</label>
+                            <input type="number" name="max_results" class="form-control border-secondary bg-dark text-light" value="{{ settings.search.max_results_per_query }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small text-muted">Delay (ms)</label>
+                            <input type="number" name="scroll_delay" class="form-control border-secondary bg-dark text-light" value="{{ settings.search.scroll_delay_ms }}">
+                        </div>
+                    </div>
+
+                    <!-- OUTREACH SETTINGS -->
+                    <h6 class="text-muted fw-bold mb-3 border-bottom border-secondary pb-2">📧 OUTREACH SETTINGS</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small text-muted">Sender Name</label>
+                            <input type="text" name="sender_name" class="form-control border-secondary bg-dark text-light" value="{{ settings.outreach.sender_name }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-muted">Sender Email</label>
+                            <input type="email" name="sender_email" class="form-control border-secondary bg-dark text-light" value="{{ settings.outreach.sender_email }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small text-muted">SMTP Server Configuration</label>
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input type="text" name="smtp_host" class="form-control border-secondary bg-dark text-light" value="{{ settings.outreach.smtp_host }}" placeholder="Host (e.g. smtp.gmail.com)">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="number" name="smtp_port" class="form-control border-secondary bg-dark text-light" value="{{ settings.outreach.smtp_port }}" placeholder="Port">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small text-muted">Email Positions (One per line)</label>
+                        <textarea name="positions" class="form-control border-secondary bg-dark text-light" rows="5">{% for pos in settings.outreach.positions %}{{ pos }}{{ "\n" if not loop.last }}{% endfor %}</textarea>
+                    </div>
+
+                    <!-- MINING SETTINGS -->
+                    <h6 class="text-muted fw-bold mb-3 border-bottom border-secondary pb-2">⚙️ ADVANCED SETTINGS</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label small text-muted">Email Miner Workers</label>
+                            <input type="number" name="miner_workers" class="form-control border-secondary bg-dark text-light" value="{{ settings.email_mining.max_workers }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-muted">Mining Timeout (s)</label>
+                            <input type="number" name="miner_timeout" class="form-control border-secondary bg-dark text-light" value="{{ settings.email_mining.timeout_seconds }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-muted">Results Per Page</label>
+                            <input type="number" name="results_per_page" class="form-control border-secondary bg-dark text-light" value="{{ settings.app.results_per_page }}">
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">Save All Configuration</button>
+                        <button type="button" class="btn btn-outline-danger border-danger border-opacity-25 bg-danger bg-opacity-10 text-danger small py-2">Reset to Factory Defaults</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

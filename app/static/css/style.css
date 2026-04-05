@@ -1,0 +1,169 @@
+/* ── ROOT VARIABLES ─────────────────────────────────── */
+:root {
+    --primary:  #4f46e5;
+    --success:  #10b981;
+    --danger:   #ef4444;
+    --warning:  #f59e0b;
+    --bg-dark:  #0f0f0f;
+    --bg-card:  #1a1a1a;
+    --border:   #2d2d2d;
+}
+
+/* ── BODY ───────────────────────────────────────────── */
+body {
+    background:  var(--bg-dark);
+    color:       #e5e7eb;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── NAVBAR ─────────────────────────────────────────── */
+.navbar {
+    background: #000 !important;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+}
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--primary) !important;
+    letter-spacing: -0.02em;
+}
+.nav-link {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #9ca3af !important;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.2s;
+}
+.nav-link:hover, .nav-link.active {
+    color: #fff !important;
+}
+
+/* ── STAT CARDS ─────────────────────────────────────── */
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 0.5rem;
+}
+.stat-title {
+    color: #9ca3af;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ── PROGRESS BAR ───────────────────────────────────── */
+.progress {
+    background: #2d2d2d;
+    border-radius: 50px;
+}
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary), #7c3aed);
+    border-radius: 50px;
+    transition: width 0.5s ease;
+}
+
+/* ── LOG/TERMINAL ───────────────────────────────────── */
+#logContainer, #sendLog {
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 0.75rem;
+    padding: 1rem;
+    color: #4ade80;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+#logContainer::-webkit-scrollbar,
+#sendLog::-webkit-scrollbar { width: 6px; }
+#logContainer::-webkit-scrollbar-thumb,
+#sendLog::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+#logContainer::-webkit-scrollbar-thumb:hover,
+#sendLog::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+/* ── TABLE ──────────────────────────────────────────── */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border);
+}
+.table thead th {
+    background: #111 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+.table td {
+    padding: 0.75rem 0.5rem;
+}
+
+/* ── FORM CONTROLS ──────────────────────────────────── */
+.form-control, .form-select {
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    color: #e5e7eb;
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+}
+.form-control:focus, .form-select:focus {
+    background: #1a1a1a;
+    border-color: var(--primary);
+    color: #e5e7eb;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+.input-group-text {
+    border-radius: 10px;
+}
+
+/* ── BUTTONS ────────────────────────────────────────── */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────── */
+.animate__fadeInUp {
+    animation: fadeInUp 0.5s ease-out;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CUSTOM SCROLLBAR ───────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
